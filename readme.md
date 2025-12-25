@@ -31,7 +31,7 @@ An intelligent text summarization tool that automatically generates concise summ
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/Harsh0patel/Auto_summrizer.git
+git clone https://github.com/Jayshil06/Auto-summrizer.git
 cd Auto_summrizer
 ```
 
@@ -50,8 +50,8 @@ pip install -r requirements.txt
 
 1. **clone only frontend**
 ```bash
-git clone https://github.com/Harsh0patel/Auto_summrizer.git
-cd Auto_summrizer
+git clone https://github.com/jayshil06/Auto-summrizer.git
+cd Auto-summrizer
 ```
 
 2. **Create a virtual environment**
@@ -178,9 +178,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 👤 Author
 
-**Harsh Patel**
-- GitHub: [@Harsh0patel](https://github.com/Harsh0patel)
-- Email: hp333854@gmail.com
+**Jayshil Patel**
+- GitHub: [@Jayshil06](https://github.com/Jayshil06)
+- Email: jayshilpatel2005@gmail.com
 
 ## 🙏 Acknowledgments
 
@@ -192,8 +192,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 If you have any questions or need help, please:
 - Open an issue on GitHub
-- Contact the author: hp333854@gmail.com
-
----
+- Contact the author: jayshilpatel2005@gmail.com
 
 ⭐ **If you found this project helpful, please give it a star!** ⭐

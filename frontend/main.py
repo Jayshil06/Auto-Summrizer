@@ -1,8 +1,6 @@
 import streamlit as st
 import hashlib
 import requests
-import whisper
-from pydub import AudioSegment
 import tempfile
 
 # Page configuration
@@ -170,6 +168,12 @@ st.markdown("""
 # Load Whisper model for audio processing
 @st.cache_resource
 def load_whisper_model():
+    try:
+        import whisper
+    except Exception as e:
+        raise RuntimeError(
+            f"Whisper is not available in this Python environment: {e}"
+        ) from e
     return whisper.load_model("tiny")
 
 # Text file handler
@@ -226,7 +230,12 @@ def handle_text_file(file):
 # Audio file handler
 def handle_audio_file(audio_file):
     """Handle audio file processing"""
-    model = load_whisper_model()
+    try:
+        from pydub import AudioSegment
+        model = load_whisper_model()
+    except Exception as e:
+        st.error(f"❌ Audio mode is unavailable on this setup: {e}")
+        return
     
     if audio_file is not None:
         sound = AudioSegment.from_file(audio_file)

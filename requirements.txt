@@ -1,10 +1,31 @@
+# Backend API
+fastapi
+uvicorn[standard]
+pymongo
+python-dotenv
+pydantic
+
+# Summarization / translation models
+transformers
+sentencepiece
+torch
+
+# Text preprocessing
+spacy
+contractions
+
+# Document / audio input
+pypdf
 openai-whisper
-requests
 pydub
+
+# Frontend
 streamlit
+requests
+
+# Whisper / model runtime deps
 numba
 numpy
-torch
 tqdm
 more-itertools
 tiktoken

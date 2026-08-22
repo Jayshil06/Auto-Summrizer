@@ -2,6 +2,8 @@ import streamlit as st
 import hashlib
 import requests
 import tempfile
+import os
+import io
 
 # Page configuration
 st.set_page_config(
@@ -12,7 +14,7 @@ st.set_page_config(
 )
 
 # API Configuration
-API = "http://161.118.190.255:8000"
+API = os.getenv("SUMMARIZER_API", "http://161.118.190.255:8000")
 
 # Language mapping
 lang_map = {
@@ -177,10 +179,33 @@ def load_whisper_model():
     return whisper.load_model("tiny")
 
 # Text file handler
+def extract_text(file):
+    """Extract text from a PDF or plain-text upload."""
+    raw = file.read()
+    file.seek(0)
+    name = file.name.lower()
+
+    if name.endswith(".pdf"):
+        try:
+            from pypdf import PdfReader
+        except Exception as e:
+            raise RuntimeError(f"PDF support is unavailable: {e}") from e
+        reader = PdfReader(io.BytesIO(raw))
+        pages = [page.extract_text() or "" for page in reader.pages]
+        return "\n".join(pages)
+
+    return raw.decode("utf-8", errors="replace")
+
+
 def handle_text_file(file):
     """Handle text/PDF file processing"""
-    file_content = file.read().decode("utf-8", errors = "replace")
+    file_content = extract_text(file)
     file_name = file.name
+
+    if not file_content.strip():
+        st.error("❌ No readable text found in this file. If it's a scanned PDF, OCR isn't supported yet.")
+        return
+
     file_hash = hashlib.md5(file_content.encode()).hexdigest()
 
     if ("file_hash" not in st.session_state) or (st.session_state["file_hash"] != file_hash):
@@ -254,8 +279,17 @@ def handle_audio_file(audio_file):
                                 sound.set_frame_rate(16000).set_channels(1).export(temp_path, format="wav")
 
                             # Transcribe audio
-                            result = model.transcribe(temp_path)
+                            try:
+                                result = model.transcribe(temp_path)
+                            finally:
+                                # Always remove the temp file, even if transcription fails
+                                if os.path.exists(temp_path):
+                                    os.remove(temp_path)
                             text = result["text"]
+
+                            if not text.strip():
+                                st.error("❌ No speech detected in this audio file.")
+                                return
                             
                             # Upload transcribed text
                             res = requests.post(f"{API}/api/upload", json={

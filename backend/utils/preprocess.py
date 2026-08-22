@@ -2,9 +2,16 @@ import re
 import spacy
 import contractions
 
-def preprocess_text(text):
-    # Load small English model
+# Load the English model once at import time rather than on every request.
+try:
     nlp = spacy.load("en_core_web_sm")
+except OSError as e:
+    raise RuntimeError(
+        "spaCy model 'en_core_web_sm' is not installed. "
+        "Run: python -m spacy download en_core_web_sm"
+    ) from e
+
+def preprocess_text(text):
     # 1. Remove URLs and promotional lines
     text = re.sub(r"http\S+|www\S+|watch.*?»", "", text, flags=re.IGNORECASE)
 
